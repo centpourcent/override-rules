@@ -17,6 +17,7 @@ https://github.com/powerfullz/override-rules
 - adblock: 去广告规则（0=关闭，1=adrules.top，2=217heidai，3=AWAvenue，默认 3）
 - udp: 调整节点 udp 参数（0=强制关闭，1=保持原样，2=强制开启，默认 1）
 - inlinelanding: 将其他代理组中对「落地节点」组的引用展开为具体的落地节点名称（默认 false）
+- globalgroup: 是否在配置中定义 GLOBAL 代理组（默认 true；传 false 时不定义，由内核使用其内置 GLOBAL）
 
 源码位于 `src/`，入口为 `src/main.ts`。
 */
