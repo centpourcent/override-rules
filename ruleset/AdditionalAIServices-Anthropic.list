@@ -1,9 +1,12 @@
+# Anthropic / Claude 核心及自有域名
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.ai
 DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,anthropic.team
 DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeai.com
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,claudemcpcontent.com
@@ -16,13 +19,23 @@ DOMAIN-SUFFIX,claude.new
 DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,claudestudio.com
 DOMAIN-SUFFIX,chatbotclaude.com
+
+# 专属第三方认证与错误监控
+DOMAIN,anthropic.us.auth0.com
+DOMAIN,o1158394.ingest.us.sentry.io
+DOMAIN,o1158394.ingest.sentry.io
+
+# 跨站共享遥测 / 风控与支付套件（整套归入本组防出口割裂；其他站点支付时可临时切节点）
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com
 DOMAIN-SUFFIX,siftscience.com
-DOMAIN,servd-anthropic-website.b-cdn.net
-DOMAIN,anthropic.com.cdn.cloudflare.net
-DOMAIN,r.stripe.com
-DOMAIN,anthropic.auth0.com
-DOMAIN,anthropic-com.ghost.io
+DOMAIN-SUFFIX,sift.com
+
+# Anthropic, PBC 自有 IP 段与 ASN（ARIN / AS399358）
 IP-CIDR,160.79.104.0/21,no-resolve
-IP-CIDR,153.61.208.0/20,no-resolve
-IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR,153.61.0.0/16,no-resolve
+IP-CIDR6,2607:6bc0::/32,no-resolve
 IP-ASN,399358,no-resolve
