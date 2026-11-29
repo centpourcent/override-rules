@@ -156,7 +156,7 @@ jobs:
           fi
 
       - name: Report sync status via GitHub Issue
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           SYNC_STATUS: ${{ steps.sync.outputs.status }}
           UPSTREAM_SHA: ${{ steps.sync.outputs.upstream_sha }}
@@ -188,6 +188,65 @@ jobs:
             const upstreamCommits = readLines("/tmp/upstream_commits.txt");
             const conflictFiles = readLines("/tmp/conflict_files.txt");
 
+            const isSuccess =
+              status === "up_to_date" || (status === "rebased" && validatePassed && pushed);
+
+            let summaryHeadline = "";
+            if (status === "up_to_date") {
+              summaryHeadline = "✅ personal 分支已是最新，无需同步";
+            } else if (isSuccess) {
+              summaryHeadline = "✅ 已同步上游 main，并完成 personal 分支 rebase、校验与推送";
+            } else if (status === "main_diverged") {
+              summaryHeadline = "❌ origin/main 与上游分叉，已中止同步";
+            } else if (status === "conflict") {
+              summaryHeadline = "❌ personal 分支 rebase 发生冲突，已中止并创建告警 Issue";
+            } else if (status === "rebased" && !validatePassed) {
+              summaryHeadline = `❌ 同步后校验失败（${failedStep}），未推送 personal`;
+            } else if (status === "rebased" && validatePassed && !pushed) {
+              summaryHeadline = "⚠️ 远端 personal 已有新提交，安全强推已中止";
+            }
+
+            const personalResult =
+              status === "up_to_date"
+                ? "已是最新"
+                : pushed
+                  ? "已 rebase 并推送"
+                  : "未推送";
+            const validationResult =
+              status === "up_to_date"
+                ? "跳过（无上游新提交）"
+                : status === "rebased"
+                  ? validatePassed
+                    ? "通过"
+                    : `失败（${failedStep}）`
+                  : "未执行";
+
+            core.summary
+              .addHeading("Sync Upstream Summary", 2)
+              .addRaw(`${summaryHeadline}\n\n`)
+              .addTable([
+                [
+                  { data: "项目", header: true },
+                  { data: "状态", header: true },
+                ],
+                ["上游目标提交", `<code>${shortSha}</code>`],
+                ["main 分支", mainUpdated ? "已快进更新" : "已是最新 / 未变更"],
+                ["personal 分支", personalResult],
+                ["校验结果", validationResult],
+              ]);
+
+            if (upstreamCommits) {
+              core.summary
+                .addHeading("本次涉及的上游提交", 3)
+                .addCodeBlock(upstreamCommits, "text");
+            }
+            if (conflictFiles) {
+              core.summary
+                .addHeading("冲突文件", 3)
+                .addCodeBlock(conflictFiles, "text");
+            }
+            await core.summary.write();
+
             const openIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -197,9 +256,6 @@ jobs:
             const existing = openIssues.find(
               (issue) => !issue.pull_request && issue.body && issue.body.includes(marker)
             );
-
-            const isSuccess =
-              status === "up_to_date" || (status === "rebased" && validatePassed && pushed);
 
             if (isSuccess) {
               if (existing) {
