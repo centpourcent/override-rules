@@ -4,6 +4,7 @@ name: CI
   push:
     branches:
       - main
+      - personal
   pull_request:
 
 jobs:
