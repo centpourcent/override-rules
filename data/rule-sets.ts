@@ -145,6 +145,14 @@ export const ruleSets = {
         url: `${CDN_URL}/gh/centpourcent/override-rules@personal/ruleset/AdditionalAIServices-OpenAI.list`,
         path: "./ruleset/AdditionalAIServices-OpenAI.list",
     },
+    "AdditionalAIServices-Google": {
+        type: "http",
+        behavior: "classical",
+        format: "text",
+        interval: 86400,
+        url: `${CDN_URL}/gh/centpourcent/override-rules@personal/ruleset/AdditionalAIServices-Google.list`,
+        path: "./ruleset/AdditionalAIServices-Google.list",
+    },
 } satisfies Record<string, RuleProvider>;
 
 /** `ADBlock` 的替代下载源（1=adrules.top，3=AWAvenue；2 使用 `ruleSets.ADBlock`）。 */
