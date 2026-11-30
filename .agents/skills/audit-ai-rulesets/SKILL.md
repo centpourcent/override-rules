@@ -20,8 +20,8 @@ gRPC, CSP, RDAP, and BGP verification combined with an independent read-only sub
   - `ruleset/AdditionalAIServices-OpenAI.list`
   - `ruleset/AdditionalAIServices-Google.list`
 - Rule-chain & registration files (update only when adding/reordering a ruleset):
-  - `src/catalog/rule-sets.ts`
-  - `src/builders/rules.ts`
+  - `data/rule-sets.ts`
+  - `builders/rules.ts`
   - `tests/builders/rules.test.ts`
 - Provider-specific baselines, ARIN entity handles, negative-control domains, and user policy
   preferences live in [provider-baselines.md](./references/provider-baselines.md). **Read it before
@@ -33,7 +33,7 @@ gRPC, CSP, RDAP, and BGP verification combined with an independent read-only sub
 
 ### Step 1: Load Rule-Chain Context
 
-Read the target `.list` file(s), `src/builders/rules.ts`, and `src/catalog/rule-sets.ts`.
+Read the target `.list` file(s), `builders/rules.ts`, and `data/rule-sets.ts`.
 Confirm where `AdditionalAIServices-*` sits relative to `GEOSITE,category-ai-!cn`, `ADBlock`,
 `StaticResources` / `CDNResources`, `GEOSITE,category-finance`, `GEOSITE,google`, and
 `MATCH,FINAL`. Keep each `.list` self-contained so it works both as a supplement to
@@ -80,7 +80,7 @@ Require each subagent to execute all of the following checks:
      `AS20473`).
 5. **Rule-chain & cross-site blast-radius analysis**:
    - For every candidate shared third-party domain, determine where it currently lands in
-     `src/builders/rules.ts` (including whether `ADBlock` sources reject it or `StaticResources`
+     `builders/rules.ts` (including whether `ADBlock` sources reject it or `StaticResources`
      splits it) and weigh cross-site impact.
    - Never add only a single piece of a multi-domain suite (e.g., `r.stripe.com` without
      `stripe.com` / `stripe.network` / `stripecdn.com`).
@@ -97,7 +97,7 @@ Before modifying any file, present a concise report to the user with five sectio
 
 1. **Confirmed Missing Domains / IP / ASN**: split into **Strongly Recommended** (active,
    evidence-backed) and **Optional** (redirects, low-frequency, enterprise-only).
-2. **Shared Third-Party Domains**: purpose, current routing fate in `src/builders/rules.ts`, and
+2. **Shared Third-Party Domains**: purpose, current routing fate in `builders/rules.ts`, and
    cross-site risk.
 3. **Health Check of Existing Entries**: active / forward-looking empty-NS / historical redirect /
    confirmed dead or wildcard false positive / wrong ownership / cross-site split risk.
@@ -123,8 +123,8 @@ After the user confirms:
    IDs, new wildcard/dead-link traps) or the user updated their routing preferences / rule order,
    update `references/provider-baselines.md` in the same pass so future audits start from accurate
    context.
-3. If adding or reordering a ruleset, also update `src/catalog/rule-sets.ts`,
-   `src/builders/rules.ts`, and `tests/builders/rules.test.ts` (following `.prettierrc`: 4 spaces,
+3. If adding or reordering a ruleset, also update `data/rule-sets.ts`,
+   `builders/rules.ts`, and `tests/builders/rules.test.ts` (following `.prettierrc`: 4 spaces,
    double quotes, semicolons, 100-char line width, LF).
 4. Run validation:
    ```bash
