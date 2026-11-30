@@ -9,10 +9,11 @@ Keep this file updated when official handles, doc URLs, or repository policies c
 
 - **Target branch**: `personal` (`centpourcent/override-rules@personal`).
 - **Rule order in `src/builders/rules.ts`**:
-  `GEOSITE,category-ai-!cn` → `AdditionalAIServices-Anthropic` → `AdditionalAIServices-OpenAI` →
-  `AdditionalAIServices-Google` → `TrackerProxy` / `TrackerDirect` → `ADBlock` →
-  `StaticResources` / `CDNResources` → `CRYPTO` / `FINANCE` → … → `GEOSITE,google` → `GFWList` →
-  `GEOIP,cn` → `MATCH,FINAL`.
+  `GEOIP,private` → `PersonalServices` → `AdditionalAIServices-Anthropic` (`AI服务-Anthropic`) →
+  `AdditionalAIServices-OpenAI` (`AI服务-OpenAI`) → `AdditionalAIServices-Google`
+  (`AI服务-Google`) → `GEOSITE,category-ai-!cn` (`AI服务`) → `TrackerProxy` / `TrackerDirect` →
+  `ADBlock` → `StaticResources` / `CDNResources` → `CRYPTO` / `FINANCE` → … → `GEOSITE,google` →
+  `GFWList` → `GEOIP,cn` → `MATCH,FINAL`.
 - **Self-contained lists**: Each provider `.list` must be complete enough to work standalone if
   split into an independent proxy group later.
 - **Confirmed user policy choices**:
