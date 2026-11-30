@@ -53,11 +53,13 @@ describe("buildRules", () => {
         }
     });
 
-    it("OpenAI 规则集位于 Anthropic 规则集之后", () => {
+    it("额外 AI 规则集按 Anthropic、OpenAI、Google 顺序排列", () => {
         const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
         const anthropicIndex = rules.indexOf("RULE-SET,AdditionalAIServices-Anthropic,AI服务");
         const openaiIndex = rules.indexOf("RULE-SET,AdditionalAIServices-OpenAI,AI服务");
+        const googleIndex = rules.indexOf("RULE-SET,AdditionalAIServices-Google,AI服务");
         assert.ok(anthropicIndex >= 0);
         assert.equal(openaiIndex, anthropicIndex + 1);
+        assert.equal(googleIndex, openaiIndex + 1);
     });
 });
