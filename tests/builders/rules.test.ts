@@ -53,13 +53,17 @@ describe("buildRules", () => {
         }
     });
 
-    it("额外 AI 规则集按 Anthropic、OpenAI、Google 顺序排列", () => {
+    it("AI 规则按 private、个人服务、Anthropic、OpenAI、Google、通用 AI 顺序排列", () => {
         const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
-        const anthropicIndex = rules.indexOf("RULE-SET,AdditionalAIServices-Anthropic,AI服务");
-        const openaiIndex = rules.indexOf("RULE-SET,AdditionalAIServices-OpenAI,AI服务");
-        const googleIndex = rules.indexOf("RULE-SET,AdditionalAIServices-Google,AI服务");
-        assert.ok(anthropicIndex >= 0);
-        assert.equal(openaiIndex, anthropicIndex + 1);
-        assert.equal(googleIndex, openaiIndex + 1);
+        const privateIndex = rules.indexOf("GEOIP,private,DIRECT,no-resolve");
+        assert.ok(privateIndex >= 0);
+        assert.deepEqual(rules.slice(privateIndex, privateIndex + 6), [
+            "GEOIP,private,DIRECT,no-resolve",
+            "RULE-SET,PersonalServices,个人服务",
+            "RULE-SET,AdditionalAIServices-Anthropic,AI服务-Anthropic",
+            "RULE-SET,AdditionalAIServices-OpenAI,AI服务-OpenAI",
+            "RULE-SET,AdditionalAIServices-Google,AI服务-Google",
+            "GEOSITE,category-ai-!cn,AI服务",
+        ]);
     });
 });

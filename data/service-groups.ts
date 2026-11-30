@@ -65,6 +65,21 @@ export const serviceGroups: ServiceGroupDef[] = [
         proxies: prioritizeLowCost,
     },
     {
+        name: PROXY_GROUPS.AI_SERVICE_ANTHROPIC,
+        icon: ICONS.aiServiceAnthropic,
+        proxies: (ctx) => ctx.lists.defaultProxies,
+    },
+    {
+        name: PROXY_GROUPS.AI_SERVICE_OPENAI,
+        icon: ICONS.aiServiceOpenAI,
+        proxies: (ctx) => ctx.lists.defaultProxies,
+    },
+    {
+        name: PROXY_GROUPS.AI_SERVICE_GOOGLE,
+        icon: ICONS.aiServiceGoogle,
+        proxies: (ctx) => ctx.lists.defaultProxies,
+    },
+    {
         name: PROXY_GROUPS.AI_SERVICE,
         icon: ICONS.aiService,
         proxies: (ctx) => ctx.lists.defaultProxies,
