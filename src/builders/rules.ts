@@ -37,6 +37,7 @@ export function buildRules({
         `GEOSITE,category-ai-!cn,${PROXY_GROUPS.AI_SERVICE}`,
         ruleSet("AIServices", PROXY_GROUPS.AI_SERVICE),
         ruleSet("AdditionalAIServices-Anthropic", PROXY_GROUPS.AI_SERVICE),
+        ruleSet("AdditionalAIServices-OpenAI", PROXY_GROUPS.AI_SERVICE),
         ruleSet("TrackerProxy", PROXY_GROUPS.TRACKER_PROXY),
         ruleSet("TrackerDirect", PROXY_GROUPS.TRACKER_DIRECT),
         adblockSource > 0 ? ruleSet("ADBlock", PROXY_GROUPS.AD_BLOCK) : null,
