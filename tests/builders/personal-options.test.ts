@@ -102,6 +102,47 @@ describe("个人服务分流", () => {
     });
 });
 
+describe("AI 服务独立分组", () => {
+    const AI_GROUPS = [
+        PROXY_GROUPS.AI_SERVICE_ANTHROPIC,
+        PROXY_GROUPS.AI_SERVICE_OPENAI,
+        PROXY_GROUPS.AI_SERVICE_GOOGLE,
+        PROXY_GROUPS.AI_SERVICE,
+    ] as const;
+
+    it("三个独立 AI 组与通用 AI 组紧随静态资源之后按序排列", () => {
+        const names = run({}, GROUPED)["proxy-groups"]?.map((item) => item.name) ?? [];
+        const start = names.indexOf(PROXY_GROUPS.STATIC_RESOURCES);
+
+        assert.deepEqual(names.slice(start, start + 5), [
+            PROXY_GROUPS.STATIC_RESOURCES,
+            ...AI_GROUPS,
+        ]);
+    });
+
+    it("三个独立 AI 组的候选节点列表与原有 AI服务 组完全一致", () => {
+        const flattened: ClashConfig = { proxies: [{ name: "香港01" }, { name: "美国01" }] };
+        for (const config of [GROUPED, flattened]) {
+            const result = run({}, config);
+            const expected = group(result, PROXY_GROUPS.AI_SERVICE)?.proxies;
+            assert.ok((expected?.length ?? 0) > 0);
+
+            for (const name of AI_GROUPS) {
+                assert.deepEqual(group(result, name)?.proxies, expected);
+            }
+        }
+    });
+
+    it("四个 AI 组图标互不重复且 AI服务 不再占用 ChatGPT 图标", () => {
+        const result = run({}, GROUPED);
+        const icons = AI_GROUPS.map((name) => group(result, name)?.icon ?? "");
+
+        assert.ok(icons.every((icon) => icon.length > 0));
+        assert.equal(new Set(icons).size, AI_GROUPS.length);
+        assert.ok(!group(result, PROXY_GROUPS.AI_SERVICE)?.icon?.includes("ChatGPT"));
+    });
+});
+
 describe("inlinelanding", () => {
     it("默认保留对落地节点组的引用", () => {
         const result = run({}, GROUPED);

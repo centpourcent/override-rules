@@ -18,6 +18,9 @@ const STASH = `${CDN_URL}/gh/shindgewongxj/WHATSINStash@master/icon`;
 /** Orz-3/mini 彩色图标集。 */
 const MINI = `${CDN_URL}/gh/Orz-3/mini@master/Color`;
 
+/** lobehub/lobe-icons AI 品牌彩色 PNG 图标集。 */
+const LOBE_ICONS = `${CDN_URL}/gh/lobehub/lobe-icons@master/packages/static-png/light`;
+
 /** 各代理组对应的图标 URL。 */
 export const ICONS = {
     select: `${QURE}/Proxy.png`,
@@ -28,7 +31,10 @@ export const ICONS = {
     trackerProxy: `${QURE}/Magic.png`,
     trackerDirect: `${QURE}/Bypass.png`,
     staticResources: `${QURE}/Cloudflare.png`,
-    aiService: `${QURE}/ChatGPT.png`,
+    aiServiceAnthropic: `${LOBE_ICONS}/claude-color.png`,
+    aiServiceOpenAI: `${QURE}/ChatGPT.png`,
+    aiServiceGoogle: `${LOBE_ICONS}/gemini-color.png`,
+    aiService: `${QURE}/Bot.png`,
     crypto: `${QURE}/Cryptocurrency_1.png`,
     finance: `${SELF}/Nasdaq.png`,
     apple: `${QURE}/Apple_2.png`,
