@@ -1,0 +1,49 @@
+# OpenAI / ChatGPT / Codex / Sora 核心及自有域名
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,gpt.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,openaimerge.com
+DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,crixet.com
+DOMAIN-SUFFIX,surveyfeedbackresponse.com
+
+# 专属第三方 CDN / 存储 / 实时推送与监控
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN,openaiapi-site.azureedge.net
+DOMAIN,openaiassets.blob.core.windows.net
+DOMAIN-REGEX,^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$
+DOMAIN,o33249.ingest.sentry.io
+DOMAIN,o33249.ingest.us.sentry.io
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
+DOMAIN,openai.qualtrics.com
+
+# 历史 / 兼容专属域名（低频或旧客户端兜底）
+DOMAIN,production-openaicom-storage.azureedge.net
+DOMAIN,openaicomproductionae4b.blob.core.windows.net
+DOMAIN,openaicom.imgix.net
+DOMAIN,openai-api.arkoselabs.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+
+# 跨站共享遥测与支付套件（整套归入本组防出口割裂；其他站点支付时可临时切节点）
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN,quota.browser-intake-datadoghq.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com
+
+# OpenAI OpCo, LLC 自有 IP 段与 ASN（ARIN / OOL-15）
+IP-CIDR,199.47.142.0/23,no-resolve
+IP-CIDR,48.100.0.0/15,no-resolve
+IP-CIDR,64.205.229.0/24,no-resolve
+IP-CIDR6,2604:f20::/28,no-resolve
+IP-ASN,232,no-resolve
+IP-ASN,401518,no-resolve
+IP-ASN,401864,no-resolve
