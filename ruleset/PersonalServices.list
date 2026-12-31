@@ -1,0 +1,28 @@
+# 3rd party web player and downloader for apple music
+DOMAIN-SUFFIX,music.ak1ra.de5.net
+
+# racknerd-221106
+IP-CIDR,23.94.208.246/32,no-resolve
+DOMAIN-SUFFIX,us-racknerd.didibox.xyz
+DOMAIN-SUFFIX,dl-us-racknerd.didibox.xyz
+
+
+# greencloud-251128
+IP-CIDR,194.127.192.90/32,no-resolve
+DOMAIN-SUFFIX,sg-greencloud.didibox.xyz
+DOMAIN-SUFFIX,dl-sg-greencloud.didibox.xyz
+DOMAIN-SUFFIX,records.didibox.xyz
+
+# dedirock-261123
+IP-CIDR,107.174.28.145/32,no-resolve
+DOMAIN-SUFFIX,us-dedirock.didibox.xyz
+DOMAIN-SUFFIX,dl-us-dedirock.didibox.xyz
+
+# bitsflow-261127
+IP-CIDR,108.165.23.78/32,no-resolve
+DOMAIN-SUFFIX,us-bitsflow.didibox.xyz
+
+# dmit-261218
+IP-CIDR,179.253.251.152/32,no-resolve
+DOMAIN-SUFFIX,us-dmit.didibox.xyz
+DOMAIN-SUFFIX,dl-us-dmit.didibox.xyz
